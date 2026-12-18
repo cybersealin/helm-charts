@@ -1,0 +1,21 @@
+apiVersion: v2
+name: zia-list-lint
+description: Lint and validate URL lists before importing them into Zscaler Internet Access (ZIA) policies.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://www.thecyberseal.com/services/zscaler
+sources:
+  - https://github.com/cybersealin/zia-list-lint
+keywords:
+  - zscaler
+  - zia
+  - zero-trust
+maintainers:
+  - name: Cyber Seal
+    email: cybersealinfosecsolutions@gmail.com
+    url: https://www.thecyberseal.com/services/zscaler
+annotations:
+  artifacthub.io/links: |
+    - name: Zscaler services by Cyber Seal
+      url: https://www.thecyberseal.com/services/zscaler
