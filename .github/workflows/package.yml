@@ -1,0 +1,26 @@
+name: package-chart
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "charts/**"
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Lint, package and index
+        run: |
+          helm lint charts/zia-list-lint
+          helm package charts/zia-list-lint
+          helm repo index . --url https://cybersealin.github.io/helm-charts
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add *.tgz index.yaml
+          git commit -m "Package chart" || echo "nothing to commit"
+          git push
